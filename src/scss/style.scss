@@ -1,0 +1,22 @@
+@import 'variables';
+@import 'reset';
+@import 'base';
+@import 'app';
+@import 'wakuwaku';
+@import 'memo';
+
+:root {
+  --waku-accent: #1f6391;
+  --memo-accent: #1f6391;
+}
+
+.waku-rank {
+  margin-bottom: 16px;
+}
+
+/* iOS Safari: inputへのフォーカス時の自動拡大を防ぐ(16px未満だと発生) */
+@media (max-width: 480px) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}

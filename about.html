@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かぜよけ日和 — 機能紹介</title>
+<meta name="description" content="風邪を引かないための10の習慣を毎日つづけるアプリ。食事・運動・睡眠・加湿・防寒・ストレスケアなどをチェックして、風邪をひかない日を積み上げます。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3498db">
+<meta property="og:title" content="かぜよけ日和 — 機能紹介">
+<meta property="og:image" content="__APP_URL__/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --c1: #3498db;
+    --c2: #2980b9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    background: #1a1a1a;
+    color: #ececec;
+    line-height: 1.7;
+  }
+  a { color: inherit; text-decoration: none; }
+  .topbar {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 24px 20px 0;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #9a9a9a;
+    transition: color .15s ease;
+  }
+  .back-link:hover { color: #fff; }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--c1);
+    margin: 24px 20px 0;
+    border-radius: 24px;
+    padding: 64px 24px;
+    text-align: center;
+  }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff;
+    opacity: 0.07;
+    filter: blur(10px);
+  }
+  .hero::before { width: 240px; height: 240px; top: -80px; left: -60px; }
+  .hero::after { width: 300px; height: 300px; bottom: -120px; right: -80px; }
+  .badge {
+    position: relative;
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--c1);
+    box-shadow: 0 0 0 14px rgba(255,255,255,0.14);
+  }
+  .category-pill {
+    position: relative;
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    position: relative;
+    margin: 0 0 12px;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 800;
+    color: #fff;
+  }
+  .hero p.tagline {
+    position: relative;
+    margin: 0 auto 32px;
+    max-width: 520px;
+    font-size: 17px;
+    color: rgba(255,255,255,0.88);
+  }
+  .cta {
+    position: relative;
+    display: inline-block;
+    background: #fff;
+    color: #1a1a1a;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 36px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    transition: transform .15s ease;
+  }
+  .cta:hover { transform: translateY(-2px); }
+
+  .features {
+    max-width: 880px;
+    margin: 56px auto 0;
+    padding: 0 20px;
+  }
+  .features h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 24px;
+    color: #fff;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .feature-card {
+    background: #141e28;
+    border: 1px solid #22384d;
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .feature-icon {
+    color: var(--c1);
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  .feature-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #fff;
+  }
+  .feature-desc {
+    font-size: 14px;
+    color: #b4c3d1;
+    margin: 0;
+  }
+
+  .steps {
+    max-width: 880px;
+    margin: 40px auto 0;
+    padding: 0 20px;
+  }
+  .steps h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 20px;
+    color: #fff;
+  }
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-top: 1px solid #22384d;
+  }
+  .step:first-of-type { border-top: 0; }
+  .step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--c1);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step p { margin: 0; font-size: 14px; color: #c6d2de; }
+  .step strong { color: #fff; }
+
+  .note {
+    max-width: 880px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    font-size: 13px;
+    color: #8a97a4;
+  }
+
+  .footer-cta {
+    max-width: 880px;
+    margin: 56px auto 0;
+    padding: 0 20px 64px;
+    text-align: center;
+  }
+  .footer-cta .cta {
+    background: var(--c1);
+    color: #fff;
+    box-shadow: none;
+  }
+  .footer-links {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #8a97a4;
+  }
+  .footer-links a { color: #9a9a9a; }
+  .footer-links a:hover { color: #fff; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back-link" href="https://apps.yuji-nakamura.com/">← アプリ一覧に戻る</a>
+  </div>
+
+  <section class="hero">
+    <span class="category-pill">健康</span>
+    <div class="badge"><svg width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 24 Q32 18 49 24 V37 Q32 46 15 37 Z"/><path d="M20 29 Q32 26 44 29"/><path d="M20 34 Q32 32 44 34"/><path d="M15 26 C8 26 8 36 15 36"/><path d="M49 26 C56 26 56 36 49 36"/></svg></div>
+    <h1>かぜよけ日和</h1>
+    <p class="tagline">風邪を予防するいちばんの近道は、特別なことより毎日のバランス。食事・運動・睡眠で免疫をふつうに保ち、喉や鼻の乾燥と冷えを防ぐ10の習慣を、無理なく続けるためのアプリです。</p>
+    <a class="cta" href="__APP_URL__">アプリを使ってみる →</a>
+  </section>
+
+  <section class="features">
+    <h2>できること</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="12" width="36" height="44" rx="5"/><path d="M24 12 V8 H40 V12"/><path d="M23 34 L30 41 L42 28"/></svg></div>
+        <h3 class="feature-title">10の習慣を毎日チェック</h3>
+        <p class="feature-desc">食事・運動・睡眠・お酒・たばこ・加湿・温かい飲み物・防寒・ストレス・人混みの10項目。それぞれに「目安」がついているので、何をすればいいか迷いません。7割できたら「かぜよけできた日」です。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 24 Q32 18 49 24 V37 Q32 46 15 37 Z"/><path d="M20 29 Q32 26 44 29"/><path d="M20 34 Q32 32 44 34"/><path d="M15 26 C8 26 8 36 15 36"/><path d="M49 26 C56 26 56 36 49 36"/></svg></div>
+        <h3 class="feature-title">風邪をひかずに◯日</h3>
+        <p class="feature-desc">その日の体調を「元気・ちょっと不調・風邪ひいた」から選ぶだけ。最後に風邪をひいた日からの日数を大きく表示します。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 10 L54 50 H10 Z"/><path d="M32 26 V36"/><circle cx="32" cy="43" r="1.5" fill="currentColor" stroke="none"/></svg></div>
+        <h3 class="feature-title">やりすぎ・思い込みに注意</h3>
+        <p class="feature-desc">サプリのとりすぎ、極端なカロリー制限、激しすぎる運動、うがいだけに頼ることなど、逆効果になりやすいポイントも習慣ごとに確認できます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="14" width="44" height="40" rx="5"/><path d="M10 26 H54"/><path d="M22 8 V18"/><path d="M42 8 V18"/><path d="M22 40 L29 46 L42 34"/></svg></div>
+        <h3 class="feature-title">カレンダーと習慣ごとの達成率</h3>
+        <p class="feature-desc">連続日数・最長記録・今月の達成日数に加えて、直近7日・30日の習慣ごとの達成率を表示。いちばん手薄な習慣がひと目でわかります。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 44 C12 30 22 20 34 20 H44"/><path d="M38 12 L46 20 L38 28"/><path d="M52 20 C52 34 42 44 30 44 H20"/><path d="M26 52 L18 44 L26 36"/></svg></div>
+        <h3 class="feature-title">とらえ直しメモ</h3>
+        <p class="feature-desc">嫌なことや失敗を「成長につながる経験」と言葉にして残せます。ヒントの問いかけつき。書くと、その日の「ストレスをためなかった」にもチェックが入ります。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8 L38 24 L56 24 L42 34 L48 52 L32 41 L16 52 L22 34 L8 24 L26 24 Z"/></svg></div>
+        <h3 class="feature-title">ランクと日替わりの豆知識</h3>
+        <p class="feature-desc">かぜよけできた日・チェック・とらえ直しで経験値が貯まり、「かぜよけ見習い」から「かぜ知らずの達人」までランクアップ。毎日ちがう予防の豆知識も届きます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <h2>使い方</h2>
+    <div class="step">
+      <span class="step-num">1</span>
+      <p><strong>Googleでログイン</strong>：記録はあなた専用の領域に保存され、スマホとPCで同じデータを見られます。</p>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <p><strong>毎日チェック</strong>：「今日」の画面で、できた習慣をタップ。吸わない人は「たばこ」も煙を避けられたらチェックでOK。当てはまらない習慣は「10の習慣」タブで外せます。</p>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <p><strong>体調をひとこと記録</strong>：「元気・ちょっと不調・風邪ひいた」をタップ。「風邪をひかずに◯日」が正確になります。</p>
+    </div>
+    <div class="step">
+      <span class="step-num">4</span>
+      <p><strong>ときどきふりかえる</strong>：「ふりかえり」タブで、手薄になっている習慣を見つけて、明日すこしだけ意識しましょう。</p>
+    </div>
+  </section>
+
+  <p class="note">※ 毎日ぜんぶできなくても大丈夫。7割できたら「かぜよけできた日」としてカウントされます。<br>※ このアプリは生活習慣づくりのサポートです。体調がすぐれないときや症状が続くときは、医療機関を受診してください。</p>
+
+  <section class="footer-cta">
+    <a class="cta" href="__APP_URL__">今すぐ使ってみる →</a>
+    <p class="footer-links"><a href="https://apps.yuji-nakamura.com/">他のアプリも見る</a></p>
+    <p class="footer-links">© 2026 Yuji Nakamura. All rights reserved.</p>
+  </section>
+</body>
+</html>

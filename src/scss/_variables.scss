@@ -1,0 +1,47 @@
+// Colors — Peter River（澄んだ空気の青。OGPサムネイルと統一）
+$color-bg: #f4f7fa;
+$color-surface: #ffffff;
+$color-surface-2: #ebf2f8;
+$color-surface-3: #d6e4f0;
+$color-primary: #3498db;
+$color-primary-hover: #2980b9;
+$color-primary-ink: #1f6391; // 白地の上で文字として使う濃い青（コントラスト確保）
+$color-danger: #dc2626;
+$color-text: #1d1d1f;
+$color-text-muted: #5f6870;
+$color-border: #e0e8ef;
+
+// グループ・状態の識別色（primaryには追従させない）
+$color-body: #d35400;
+$color-mucosa: #1f6391;
+$color-mind: #7d3c98;
+$color-good: #1e8449;
+$color-meh: #b9770e;
+$color-cold: #c0392b;
+$color-caution: #b9770e;
+
+// Typography
+$font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+$font-size-xs: 12px;
+$font-size-sm: 13px;
+$font-size-base: 15px;
+$font-size-lg: 18px;
+$font-size-xl: 22px;
+$font-size-2xl: 28px;
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-2xl: 48px;
+
+// Border radius
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 16px;
+
+// Breakpoints
+$bp-mobile: 480px;
+$bp-tablet: 768px;
